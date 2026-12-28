@@ -129,9 +129,9 @@
   --color-danger: var(--nc-danger);
   --color-info: var(--nc-info);
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --font-serif: var(--font-geist-serif), "Times New Roman", Times, serif;
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-serif: var(--font-instrument-serif), "Times New Roman", Times, serif;
 
   --radius-xs: var(--nc-radius-xs);
   --radius-sm: var(--nc-radius-sm);
@@ -272,7 +272,7 @@ button:disabled {
 .nc-tick-bl { bottom: -1px; left: -1px; }
 .nc-tick-br { bottom: -1px; right: -1px; }
 
-/* Architectural Geist Mono eyebrows matching quantum.rodyherrera.com H3 */
+/* Architectural Mono eyebrows matching quantum.rodyherrera.com H3 */
 .nc-eyebrow {
   font-family: var(--font-mono);
   font-size: 11px;

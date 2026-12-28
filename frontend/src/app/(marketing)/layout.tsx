@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { MarketingNav } from "@/components/landing/marketing-nav";
+import "@/components/landing/landing.css";
 
 export const metadata: Metadata = {
   title: "Needlecast — Give uncertain transactions a second opinion",
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function MarketingLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-screen flex flex-col bg-canvas text-ink">
+    <div className="pg min-h-screen flex flex-col">
       <a className="skip" href="#landing-content">
         Skip to content
       </a>

@@ -45,7 +45,10 @@ export function buildChartThemeOption(theme: ThemeMode) {
     color: p.series,
     textStyle: {
       color: p.text,
-      fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif",
+      // Charts draw outside CSS, so hand them the page's resolved font.
+      fontFamily:
+        (typeof document !== "undefined" && getComputedStyle(document.body).fontFamily) ||
+        "ui-sans-serif, system-ui, sans-serif",
     },
     tooltip: {
       backgroundColor: p.tooltipBg,

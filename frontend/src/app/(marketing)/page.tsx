@@ -2,11 +2,9 @@
 
 import useSWR from "swr";
 import { ArchitectureAndTrustSection } from "@/components/landing/architecture-trust";
-import { HeroSection } from "@/components/landing/hero-section";
-import { HowItWorksSection } from "@/components/landing/how-it-works-section";
 import { LiveTryItSection } from "@/components/landing/live-try-it";
 import { MeasuredResultsSection } from "@/components/landing/measured-results";
-import { ProblemSection } from "@/components/landing/problem-section";
+import { MotionLanding } from "@/components/landing/motion-landing";
 import { readActiveRun, readApi, readEvidence } from "@/lib/api";
 
 export default function LandingPage() {
@@ -40,9 +38,7 @@ export default function LandingPage() {
 
   return (
     <>
-      <HeroSection activeRun={activeRun.data} />
-      <ProblemSection />
-      <HowItWorksSection />
+      <MotionLanding />
       <LiveTryItSection apiReachable={apiReachable} activeRun={activeRun.data} />
       <MeasuredResultsSection
         evidence={evidence.data}

@@ -1,31 +1,13 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-test("landing page renders hero, card-swap controls, reduced motion, and navigation to /overview", async ({ page }) => {
+test("landing page shows the headline and switches outcomes", async ({ page }) => {
   await page.goto("/");
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Give uncertain transactions a second opinion." }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Give every payment a second look" })).toBeVisible();
 
-  // Pause/Play control is present and toggles
-  const pauseBtn = page.getByRole("button", { name: "Pause card rotation" });
-  await expect(pauseBtn).toBeVisible();
-  await pauseBtn.click();
-  await expect(page.getByRole("button", { name: "Play card rotation" })).toBeVisible();
-
-  // Synthetic illustrative card notice is visible
-  await expect(page.getByText("Illustrative transaction, not measured").first()).toBeVisible();
-
-  // Open dashboard navigates to /overview
-  await page.getByRole("link", { name: "Open dashboard" }).first().click();
-  await expect(page).toHaveURL(/\/overview$/);
-  await expect(page.getByRole("heading", { level: 1, name: "Fraud detection workspace" })).toBeVisible();
-});
-
-test("landing page respects prefers-reduced-motion", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
-  await expect(page.getByText("Static stack")).toBeVisible();
+  const clear = page.getByRole("group", { name: "Choose an outcome" }).getByRole("button", { name: "Clear" });
+  await clear.click();
+  await expect(clear).toHaveAttribute("aria-pressed", "true");
 });
 
 for (const [path, heading, evidence] of [
